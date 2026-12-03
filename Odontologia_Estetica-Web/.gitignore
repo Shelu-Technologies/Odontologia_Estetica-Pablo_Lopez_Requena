@@ -1,0 +1,12 @@
+# Configuración real con claves: nunca subir al repositorio
+config/config.php
+
+# Datos de solicitudes, límites y registros
+data/*
+!data/.htaccess
+!data/index.html
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

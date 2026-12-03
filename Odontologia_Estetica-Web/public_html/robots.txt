@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /reservar.php
+
+Sitemap: https://pablolopezrequena.com/sitemap.xml
