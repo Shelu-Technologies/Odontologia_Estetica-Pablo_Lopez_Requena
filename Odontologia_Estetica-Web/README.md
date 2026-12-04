@@ -361,8 +361,10 @@ Recomendaciones:
   y `og-image.jpg`.
 - Actualizá `sitemap.xml` y `robots.txt` si cambia el dominio.
 - Revisá el formulario una vez por mes y mirá los logs.
-- Si actualizás el CSS o el JS, cambiá el nombre del archivo o agregá un
-  parámetro de versión para evitar caché vieja.
+- Si actualizás el CSS o el JS, subí el parámetro `?v=` en `index.html` y
+  `privacidad.html` (por ejemplo `20261203`). `.htaccess` cachea esos archivos
+  30 días; sin ese cambio, los usuarios recurrentes pueden seguir viendo la
+  versión anterior.
 
 ---
 
@@ -388,8 +390,8 @@ Google Maps puede tardar o bloquear el iframe por red/cookies. El sitio incluye
 un enlace alternativo “abrí la ubicación en Google Maps”.
 
 **Los cambios de CSS no se ven.**
-Es la caché de `.htaccess` (30 días). Probá en incógnito o agregá una versión al
-`<link>`.
+Es la caché de `.htaccess` (30 días). Verificá que hayas subido el `?v=` en
+`index.html` y `privacidad.html`, o probá en incógnito.
 
 ---
 

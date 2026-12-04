@@ -16,12 +16,26 @@
   const header = $("#site-header");
 
   if (header) {
+    let ticking = false;
+    let scrolled = false;
+
     const updateHeader = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 8);
+      const next = window.scrollY > 8;
+      if (next !== scrolled) {
+        scrolled = next;
+        header.classList.toggle("is-scrolled", next);
+      }
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateHeader);
     };
 
     updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
